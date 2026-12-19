@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output
+/dist/
+/build/
+
+# Vite cache
+.vite/
+
+# Test and coverage output
+coverage/
+*.lcov
+
+# TypeScript build metadata
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
