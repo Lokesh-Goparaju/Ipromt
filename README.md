@@ -1,51 +1,109 @@
 # Teleprompt Studio
 
-A local-first teleprompter starter for the web and Electron desktop.
+A simple browser-based teleprompter that helps you read scripts naturally while recording videos.
 
-## Requirements
-- Node.js 20+
+I started building Teleprompt Studio because recording a video while remembering every line can be difficult. Switching between a script and a camera also affects the flow of speaking. The idea behind this project is to bring the camera, script, and recording controls together in one place.
+
+The application is designed to work directly in a web browser, without requiring a separate desktop application or mandatory account.
+
+## Features
+
+- **Script Management:** Create, edit, and organize multiple scripts.
+- **Camera Preview:** View your camera while reading your script.
+- **Transparent Script Overlay:** Display teleprompter text directly over the camera preview.
+- **Scrolling Controls:** Adjust scrolling speed and control playback.
+- **Text Customization:** Change font size, opacity, line spacing, width, and position.
+- **Mirror Mode:** Flip the text horizontally for use with a teleprompter setup.
+- **Multiple Viewing Modes:** Switch between Camera + Script, Teleprompter Only, and Camera Only.
+- **Video Recording:** Record using your browser's camera and microphone.
+- **Recording Controls:** Use countdown, pause, resume, preview, and download options.
+- **Responsive Design:** Use the application on desktop and mobile browsers.
+- **Local Storage:** Keep scripts and application data in your browser.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Building the user interface |
+| TypeScript | Type safety and maintainable code |
+| Vite | Development server and build tool |
+| Tailwind CSS | Styling and responsive layouts |
+| Lucide React | Icons |
+| MediaDevices API | Camera and microphone access |
+| MediaRecorder API | Browser-based video recording |
+| IndexedDB | Local storage for scripts and application data |
+
+## Getting Started
+
+Follow these steps to run the project on your local machine.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
 - npm
+- Git
 
-## Run as a website
+### Installation
+
+Clone the repository:
+
 ```bash
-npm install
-npm run web
+git clone <your-repository-url>
 ```
-Open the Vite URL printed in the terminal.
 
-## Run as a desktop app
+Install the dependencies:
+
 ```bash
 npm install
+```
+
+Start the development server as local host:
+
+```bash
 npm run dev
 ```
 
-## Build desktop installers
-```bash
-npm run dist
-```
 
-## Current MVP
-- Dark responsive dashboard
-- Script editor with local browser storage
-- Import `.txt` scripts
-- Adjustable text size, scroll speed, and overlay opacity
-- Teleprompter scrolling controls
-- Camera/microphone preview
-- WebM recording and download
-- Electron floating, transparent, always-on-top overlay
-- Electron screen-capture protection request toggle
+## How It Works
 
-## Important limitations
-- The browser version cannot create an always-on-top transparent native window or guarantee exclusion from screen sharing.
-- Electron's `setContentProtection` is best-effort. Support depends on operating system, OS version, capture API, and meeting application. Test it before relying on it for confidential use.
-- The floating overlay currently uses the script currently saved in the same browser origin. This starter does not yet synchronize editor state between the main window and overlay window; the overlay reads the saved local script on load.
-- Recording is downloaded as WebM. MP4 export can be added later with FFmpeg or a supported browser encoder.
-- This is a starter implementation, not a production-hardened application. Camera access requires a secure context (localhost or HTTPS) in browsers.
-- The stylesheet currently imports Google Fonts. To make the app fully offline, replace the import with a locally bundled font or system font stack.
+1. Create a new script or import an existing one.
+2. Open the teleprompter studio.
+3. Enable your camera if you want to use the camera preview.
+4. Position the script near your camera.
+5. Adjust the text appearance and scrolling speed.
+6. Start reading and recording.
+7. Preview and download your recording.
 
-## Next recommended milestones
-1. Synchronize settings and script live between the main window and overlay using Electron IPC.
-2. Add draggable camera picture-in-picture and a camera-only / teleprompter-only / combined recording layout.
-3. Add global keyboard shortcuts and a countdown.
-4. Add reliable MP4 export.
-5. Add AI eye-contact correction as a separate post-processing feature.
+## Browser Permissions
+
+Teleprompt Studio uses browser-provided camera and microphone features. The browser will ask for permission before accessing these devices.
+
+Camera and microphone access generally require HTTPS or localhost.
+
+Recording formats depend on the browser and device. The application should use a recording format supported by the current browser.
+
+**Privacy note:** This is designed as a local-first application. However, browser screen-sharing and screen recording are controlled by the browser and operating system. The application cannot guarantee that its interface will be hidden from a screen capture.
+
+## Future Improvements
+
+Some features I would like to explore as the project develops:
+
+- Voice-controlled scrolling.
+- PDF and DOCX script import improvements.
+- Better recording management.
+- Picture-in-Picture camera support where available.
+- AI-based gaze tracking.
+- AI eye-contact correction to make recorded videos look more natural.
+- Additional customization options.
+
+These are planned improvements and may not all be available in the current version.
+
+## Contributing
+
+Suggestions and improvements are welcome. If you find a bug or have an idea for a new feature, feel free to open an issue or submit a pull request.
+
+## License
+
+A license has not yet been specified for this project.
